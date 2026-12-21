@@ -620,7 +620,7 @@ const pfront=new T.Mesh(new T.ShapeGeometry(rr(PW-.02,PH-.02,.15)),black);pfront
 const pScrMat=new T.MeshBasicMaterial({color:0xffffff,toneMapped:false,transparent:true});
 const pscr=new T.Mesh(new T.PlaneGeometry(PW-.08,PH-.08),pScrMat);pscr.rotation.x=-Math.PI/2;pscr.position.y=PT/2+pb+.0018;pInner.add(pscr);
 const island=new T.Mesh(new T.ShapeGeometry(rr(.26,.07,.035)),new T.MeshBasicMaterial({color:0x000000}));island.rotation.x=-Math.PI/2;island.position.set(0,PT/2+pb+.0026,-PH/2+.12);pInner.add(island);
-[[.3],[.55],[-.4]].forEach(([z],i)=>{const b=new T.Mesh(new T.BoxGeometry(.02,.03,i?.16:.24),titan);b.position.set(i===2?PW/2+.012:-PW/2-.012,0,z-.6);pInner.add(b)});
+[[-PW/2-.008,-.5,.1],[-PW/2-.008,-.3,.17],[-PW/2-.008,-.08,.17],[PW/2+.008,-.3,.26]].forEach(([x,z,l])=>{const b=new T.Mesh(new T.RoundedBoxGeometry(.016,.028,l,2,.008),titan);b.position.set(x,0,z);pInner.add(b)});
 pInner.rotation.x=Math.PI/2-.14;pInner.position.y=PH/2*Math.cos(.14)+.03;
 pOuter.position.set(2.05,0,1.05);pOuter.rotation.y=-.5;
 

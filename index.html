@@ -631,7 +631,7 @@ Promise.all(cases.map(p=>Promise.all([loadImg('assets/d-'+p.k+'.jpg'),loadImg('a
  scrMat.map=dTex[0];pScrMat.map=mTex[0];scrMat.needsUpdate=pScrMat.needsUpdate=true;ready=true});
 
 let mob=false,Dm=14,cur=0,fade=1,want=0,pS=0,mx=0,my=0,tmx=0,tmy=0;const t0=performance.now();
-fit(cv,R,C,(W,H)=>{mob=W<900;const a=W/H;if(mob){C.fov=38;C.setViewOffset(W,H,0,H*.14,W,H);Dm=Math.max(7.5,4.5/(2*Math.tan(19*Math.PI/180)*a*.94))}else{C.fov=27;C.setViewOffset(W,H,-W*.19,H*.03,W,H)}C.updateProjectionMatrix()});
+fit(cv,R,C,(W,H)=>{const a=W/H;mob=W<900||a<1.15;if(mob){C.fov=38;C.setViewOffset(W,H,0,H*.14,W,H);Dm=Math.max(7.5,4.5/(2*Math.tan(19*Math.PI/180)*a*.94))}else{C.fov=27;C.setViewOffset(W,H,-W*.16,H*.03,W,H)}C.updateProjectionMatrix()});
 addEventListener('pointermove',e=>{tmx=e.clientX/innerWidth-.5;tmy=e.clientY/innerHeight-.5},{passive:true});
 const vis=seen(cv),look=new T.Vector3();
 let last=performance.now();
@@ -651,10 +651,10 @@ let last=performance.now();
   rig.rotation.y=-.12;pOuter.position.set(lerp(2.9,1.98,intro),0,1.2);pOuter.rotation.y=-.46;
  }else{
   const ang=lerp(.55,-.15,intro)+lerp(0,-.55,pp)+(calm?0:mx*.18);
-  const camY=lerp(5.4,2.25,intro)+.6*arc-my*.4,dist=lerp(10.4*1.25,10.4,intro)-1.2*arc;
+  const camY=lerp(5.4,2.25,intro)+.6*arc-my*.4,dist=lerp(10.4*1.25,10.9,intro)-.5*arc;
   C.position.set(Math.sin(ang)*dist,camY,Math.cos(ang)*dist);look.set(.25,.95,0);C.lookAt(look);
   rig.rotation.y=lerp(-.35,-.18,intro)+(calm?0:Math.sin(now*.00025)*.04);
-  pOuter.position.set(lerp(3.4,2.05,intro),0,1.05);pOuter.rotation.y=-.5+.25*(1-pp);
+  pOuter.position.set(lerp(3.2,1.85,intro),0,1.15);pOuter.rotation.y=-.5+.25*(1-pp);
  }
  R.render(S,C)})();
 }

@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopstorepue · Diseño web</title>
+<meta name="claude:search" content="Portafolio de un estudio de diseño y desarrollo web: una laptop y un celular en 3D muestran los sitios de los clientes, casos de proyectos con capturas, un configurador 3D de mesa con madera, patas y medida, una sección de precios con planes de mantenimiento, capturas de conversaciones con clientes y un formulario que arma un mensaje de WhatsApp. Estilo neutro y sobrio en blanco cálido, gris y negro. También funciona como landing page o link in bio.">
+<meta name="description" content="Shopstorepue: sitios web hechos a la medida en Puebla. Tiendas en línea, cotizadores, configuradores 3D y sistemas para cada negocio.">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f1ed;--bg2:#e9e6e0;--card:#fbfaf8;--ink:#171717;--mute:#6b6862;--line:#d8d4cc;--dark:#1b1b1a;--w:1240px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Geist,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{display:block;max-width:100%}
+h1,h2,h3{font-weight:560;line-height:1.04;letter-spacing:-.035em;margin:0}
+h2{font-size:clamp(32px,4.6vw,52px)}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:520;font-size:15.5px;text-decoration:none;border:1px solid var(--ink);transition:background .2s,color .2s}
+.btn.fill{background:var(--ink);color:#fff}.btn.fill:hover{background:#3a3936;border-color:#3a3936}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.kick{color:var(--mute);font-size:15px;margin:0 0 16px}
+.sec{padding:clamp(72px,10vw,128px) 0}
+.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px 60px;align-items:end;margin-bottom:clamp(36px,5vw,64px)}
+.head p{margin:0;color:var(--mute);font-size:17px;max-width:520px}
+@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}}
+svg.i{width:18px;height:18px;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:50;background:rgba(243,241,237,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.s{border-color:var(--line)}
+header .wrap{display:flex;align-items:center;gap:24px;height:66px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:17px;letter-spacing:-.02em}
+.brand img{width:34px;height:34px}
+header nav{display:flex;gap:26px;margin-left:auto;font-size:15px}
+header nav a{text-decoration:none;color:var(--mute)}header nav a:hover{color:var(--ink)}
+header .btn{min-height:40px;padding:0 18px;font-size:14.5px}
+@media(max-width:880px){header nav{display:none}header .btn{margin-left:auto}}
+</style>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#inicio"><img src="assets/logo.png" alt="Logo Shopstorepue">shopstorepue</a>
+    <nav><a href="#proyectos">Proyectos</a><a href="#configurador">Configurador 3D</a><a href="#funciones">Funciones</a><a href="#precios">Precios</a><a href="#referencias">Referencias</a><a href="#contacto">Contacto</a></nav>
+    <a class="btn fill" href="https://wa.me/522215886987?text=Hola%20Francisco%2C%20vi%20tu%20portafolio%20y%20quiero%20un%20sitio%20web" target="_blank" rel="noopener">Cotizar</a>
+  </div>
+</header>
+
+<style>
+.hero{padding:clamp(36px,6vw,72px) 0 clamp(48px,6vw,80px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,5.6vw,72px)}
+.hero .lead{font-size:clamp(17px,1.5vw,19px);color:#3f3d39;margin:22px 0 30px;max-width:470px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.where{margin:34px 0 0;font-size:14.5px;color:var(--mute);max-width:420px}
+.stage3d{position:relative}
+.canvasbox{position:relative;aspect-ratio:7/5.4;border-radius:22px;background:linear-gradient(180deg,#ebe8e2,#e2dfd8);overflow:hidden}
+.canvasbox canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+.canvasbox canvas:active{cursor:grabbing}
+.canvasbox .ld{position:absolute;inset:auto 0 18px;text-align:center;font-size:13px;color:var(--mute)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.tabs button{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tabs a{margin-left:auto;font-size:14px;color:var(--ink);display:inline-flex;gap:6px;align-items:center;min-height:40px}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.canvasbox{aspect-ratio:1/.92}.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(-1*clamp(18px,4vw,40px))}.tabs button{flex:none}.tabs a{display:none}}
+</style>
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <p class="kick">Diseño y desarrollo web · Puebla, México</p>
+      <h1>Sitios web hechos a la medida de cada negocio.</h1>
+      <p class="lead">Soy Francisco Eliud López Ruiz del Sol. Diseño y programo cada proyecto desde cero: tiendas en línea, cotizadores, configuradores 3D y sistemas pensados para la forma en que vende cada cliente.</p>
+      <div class="ctas">
+        <a class="btn fill" href="#proyectos">Ver proyectos</a>
+        <a class="btn ghost" href="#contacto">Cotizar mi sitio</a>
+      </div>
+      <p class="where">Clientes en Puebla, Guadalajara, San Luis Potosí y Acapulco.</p>
+    </div>
+    <div class="stage3d">
+      <div class="canvasbox"><canvas id="dev" aria-label="Laptop y celular en 3D mostrando los sitios de clientes. Arrastra para girar."></canvas><span class="ld" id="devHint">Arrastra para girar</span></div>
+      <div class="tabs" role="tablist" id="tabs"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.clients{border-block:1px solid var(--line);padding:22px 0}
+.clients .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline}
+.clients b{font-weight:500;font-size:14px;color:var(--mute);margin-right:6px}
+.clients span{font-size:16px;font-weight:500;color:#45433f;letter-spacing:-.01em}
+@media(max-width:640px){.clients .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;white-space:nowrap;padding-right:18px}.clients span,.clients b{flex:none}}
+</style>
+<div class="clients"><div class="wrap" id="clients"><b>Han trabajado conmigo</b></div></div>
+
+<style>
+.case{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(36px,5vw,64px) 0;border-top:1px solid var(--line)}
+.case:first-child{border-top:0;padding-top:0}
+.case:nth-child(even) .shots{order:2}
+.shots{position:relative;padding:0 7% 9% 0}
+.browser{border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06),0 24px 48px -24px rgba(40,35,25,.35);overflow:hidden;border:1px solid #e3dfd8}
+.browser .bar{display:flex;gap:6px;align-items:center;padding:9px 12px;background:#f6f4f1;border-bottom:1px solid #ebe8e2}
+.browser .bar i{width:9px;height:9px;border-radius:50%;background:#d6d2ca}
+.browser .bar span{margin-left:8px;flex:1;max-width:280px;background:#ebe8e2;border-radius:6px;font-size:12px;color:var(--mute);padding:2px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.browser img{aspect-ratio:16/10;object-fit:cover;object-position:top;width:100%}
+.phone{position:absolute;right:0;bottom:0;width:26%;border-radius:20px;padding:5px;background:#1d1d1f;box-shadow:0 24px 40px -18px rgba(30,25,20,.55)}
+.phone img{border-radius:16px;aspect-ratio:9/18.5;object-fit:cover;object-position:top;width:100%}
+.info .c{color:var(--mute);font-size:15px;margin:0 0 10px}
+.info h3{font-size:clamp(28px,3.2vw,40px)}
+.info p.d{color:#3f3d39;margin:16px 0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 24px;padding:0;list-style:none}
+.chips li{background:var(--bg2);border-radius:999px;padding:5px 12px;font-size:13.5px;color:#45433f}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links .btn{min-height:44px;font-size:14.5px;padding:0 18px}
+@media(max-width:880px){.case{grid-template-columns:minmax(0,1fr);gap:26px}.case:nth-child(even) .shots{order:0}}
+</style>
+<section class="sec" id="proyectos">
+  <div class="wrap">
+    <div class="head">
+      <h2>Proyectos principales</h2>
+      <p>Cinco negocios con necesidades distintas. Cada sitio se diseñó y se programó a partir de cómo vende, cotiza y atiende ese cliente.</p>
+    </div>
+    <div id="cases"></div>
+  </div>
+</section>
+
+<style>
+#mas{background:var(--bg2)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--card);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;border:1px solid #e0dcd4}
+.card .shot{aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid #ebe8e2}
+.card .shot img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s ease}
+.card:hover .shot img{transform:scale(1.03)}
+.card .b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card h3{font-size:20px;letter-spacing:-.02em}
+.card p{margin:0;color:var(--mute);font-size:14.5px;flex:1}
+.card .l{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:10px;font-size:14px;font-weight:500}
+.card .l a{text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:36px}
+.card .l a:hover{text-decoration:underline}
+.railhint{display:none}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-right:calc(-1*clamp(18px,4vw,40px));padding-right:18px;scrollbar-width:none}.card{flex:0 0 82%;scroll-snap-align:start}.railhint{display:block;font-size:13px;color:var(--mute);margin-top:12px}}
+</style>
+<section class="sec" id="mas">
+  <div class="wrap">
+    <div class="head">
+      <h2>Más sitios en línea</h2>
+      <p>Moda, muebles, logística, uniformes y accesorios. Cada uno con su propia identidad, catálogo y forma de recibir pedidos.</p>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="railhint">Desliza para ver más →</p>
+  </div>
+</section>
+
+<style>
+.cfg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(28px,5vw,64px);align-items:center}
+.cfg .lead{color:#3f3d39;margin:18px 0 28px}
+.opts{display:grid;gap:20px}
+.opts fieldset{border:0;margin:0;padding:0}
+.opts legend{font-size:14px;color:var(--mute);margin-bottom:8px;padding:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:inherit;font-size:14.5px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.seg button i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.range{display:flex;align-items:center;gap:14px}
+.range input{flex:1;accent-color:#171717;height:44px}
+.range output{font-variant-numeric:tabular-nums;font-weight:520;min-width:70px;text-align:right}
+.cfgview{position:relative;aspect-ratio:5/4;border-radius:22px;background:linear-gradient(180deg,#ebe8e2,#e0dcd5);overflow:hidden}
+.cfgview canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+.cfgview .spec{position:absolute;left:18px;top:16px;font-size:14px;color:#3f3d39;background:rgba(251,250,248,.85);padding:6px 12px;border-radius:999px}
+.cfg .btn{margin-top:28px}
+@media(max-width:880px){.cfg{grid-template-columns:minmax(0,1fr)}.cfgview{order:-1;aspect-ratio:1/.9}}
+</style>
+<section class="sec" id="configurador" style="border-top:1px solid var(--line)">
+  <div class="wrap cfg">
+    <div>
+      <p class="kick">Configurador 3D</p>
+      <h2>Tu cliente arma su pieza antes de cotizar.</h2>
+      <p class="lead">Elige madera, base y largo, y gira la mesa con el dedo. Es el mismo tipo de herramienta que desarrollé para MS Woodworks y Arquitectura a Escala, y se adapta a muebles, joyería, gorras, empaques o cualquier producto.</p>
+      <div class="opts">
+        <fieldset><legend>Madera</legend><div class="seg" id="oWood"></div></fieldset>
+        <fieldset><legend>Base</legend><div class="seg" id="oBase"></div></fieldset>
+        <fieldset><legend>Largo</legend><div class="range"><input type="range" id="oLen" min="140" max="240" step="10" value="180" aria-label="Largo de la mesa en centímetros"><output id="oLenV">180 cm</output></div></fieldset>
+      </div>
+      <a class="btn fill" href="https://wa.me/522215886987?text=Hola%20Francisco%2C%20me%20interesa%20un%20configurador%203D%20para%20mi%20negocio" target="_blank" rel="noopener">Quiero un configurador así</a>
+    </div>
+    <div class="cfgview"><canvas id="tbl" aria-label="Mesa en 3D configurable. Arrastra para girar."></canvas><span class="spec" id="spec">Mesa de 180 × 90 cm</span></div>
+  </div>
+</section>
+
+<style>
+#funciones{background:var(--card);border-block:1px solid var(--line)}
+.flist{border-top:1px solid var(--line)}
+.frow{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr) minmax(0,.8fr);gap:8px 40px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.frow h3{font-size:20px;letter-spacing:-.02em;font-weight:540}
+.frow p{margin:0;color:#3f3d39;font-size:15.5px}
+.frow a{font-size:14px;color:var(--mute);text-decoration:none}.frow a:hover{color:var(--ink);text-decoration:underline}
+@media(max-width:760px){.frow{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+<section class="sec" id="funciones">
+  <div class="wrap">
+    <div class="head">
+      <h2>Lo que puede hacer tu sitio</h2>
+      <p>Funciones que ya trabajan en sitios de mis clientes. Todas se programan a la medida de cada negocio.</p>
+    </div>
+    <div class="flist" id="flist"></div>
+  </div>
+</section>
+
+<style>
+.pr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:20px;align-items:stretch}
+.plan{border-radius:22px;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:18px}
+.plan.std{background:var(--card);border:1px solid var(--line)}
+.plan.mt{background:var(--dark);color:#f3f1ed}
+.plan .k{font-size:15px;color:var(--mute);margin:0}
+.plan.mt .k{color:#a9a59d}
+.plan h3{font-size:clamp(24px,2.4vw,30px)}
+.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.price b{font-size:clamp(44px,5vw,60px);font-weight:560;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.price span{font-size:14.5px;color:var(--mute)}
+.plan.mt .price span{color:#a9a59d}
+.plan ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:15.5px}
+.plan li{display:flex;gap:10px;align-items:flex-start}
+.plan li::before{content:"";flex:none;width:16px;height:16px;margin-top:4px;border-radius:50%;background:center/10px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5 5 9l5-6' fill='none' stroke='%23171717' stroke-width='1.8'/%3E%3C/svg%3E"),var(--bg2)}
+.plan.mt li::before{background-color:#f3f1ed}
+.plan.mt ul{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px}
+.plan .btn{margin-top:auto;align-self:flex-start}
+.plan.mt .btn{background:#f3f1ed;color:#171717;border-color:#f3f1ed}
+.plan.mt .btn:hover{background:#fff}
+.terms{display:flex;gap:6px;flex-wrap:wrap;background:#262625;padding:5px;border-radius:999px;align-self:flex-start}
+.terms button{font:inherit;font-size:14.5px;min-height:40px;padding:0 18px;border-radius:999px;border:0;background:transparent;color:#c9c6bf;cursor:pointer}
+.terms button[aria-pressed=true]{background:#f3f1ed;color:#171717}
+.pay{border-top:1px solid #34332f;padding-top:16px;font-size:14.5px;color:#c9c6bf;margin:0}
+.pay b{color:#f3f1ed;font-weight:540}
+.prnote{margin:18px 0 0;font-size:14.5px;color:var(--mute)}
+@media(max-width:900px){.pr{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.plan.mt ul{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="precios">
+  <div class="wrap">
+    <div class="head">
+      <h2>Precios</h2>
+      <p>Precios en pesos mexicanos. Todos los planes incluyen dominio, hosting y soporte técnico.</p>
+    </div>
+    <div class="pr">
+      <article class="plan std">
+        <p class="k">Sitio web estándar</p>
+        <h3>Página para vender en línea</h3>
+        <div class="price"><b>$4,000</b><span>MXN · cubre un año de funcionamiento</span></div>
+        <ul>
+          <li>Desarrollo del sitio con funciones estándar</li>
+          <li>Integración de APIs: base de datos y autenticación</li>
+          <li>Configuración de dominio y servidor</li>
+          <li>1 año de hospedaje incluido</li>
+          <li>Asesoramiento básico</li>
+        </ul>
+        <a class="btn ghost" href="https://wa.me/522215886987?text=Hola%20Francisco%2C%20me%20interesa%20el%20sitio%20web%20est%C3%A1ndar%20de%20%244%2C000" target="_blank" rel="noopener">Quiero este</a>
+      </article>
+      <article class="plan mt">
+        <p class="k">Creación de sitio web, dominio y mantenimiento</p>
+        <div class="terms" id="terms"></div>
+        <div class="price"><b id="mtPrice">$7,500</b><span id="mtLabel">MXN · un año de mantenimiento</span></div>
+        <p style="margin:0;color:#c9c6bf">Incluye la creación del sitio y el dominio, más:</p>
+        <ul>
+          <li>Optimización diaria del sitio</li>
+          <li>Seguimiento mensual de tu almacén</li>
+          <li>Cambio completo del sitio sin costo extra</li>
+          <li>Posicionamiento orgánico con SEO propio</li>
+          <li>Asesoramiento personalizado</li>
+          <li>Flujos y automatizaciones</li>
+          <li>Mejoras visuales en 3D con Blender</li>
+          <li>Calculadoras de envío</li>
+          <li>Apps dentro de tu sitio web</li>
+          <li>CRM propio</li>
+        </ul>
+        <p class="pay"><b>Pagas en dos partes.</b> Con el 50% al iniciar recibes un avance del 50% del sitio para revisar diseño y funciones. El otro 50% se liquida cuando me das luz verde y el sitio está listo para vender.</p>
+        <a class="btn" id="mtBtn" href="https://wa.me/522215886987" target="_blank" rel="noopener">Quiero este plan</a>
+      </article>
+    </div>
+    <p class="prnote">¿Necesitas algo fuera de estos paquetes, como un configurador 3D o un sistema a medida? <a href="#contacto">Escríbeme</a> y lo cotizamos.</p>
+  </div>
+</section>
+
+<style>
+#referencias{overflow:hidden}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px clamp(18px,4vw,40px) 22px;scrollbar-width:thin;max-width:calc(var(--w) + 80px);margin:0 auto}
+.ref{flex:0 0 clamp(200px,22vw,250px);scroll-snap-align:start;margin:0}
+.ref button{all:unset;cursor:zoom-in;display:block;border-radius:24px;padding:6px;background:#1d1d1f}
+.ref button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.ref img{border-radius:19px;aspect-ratio:3/5;object-fit:cover;object-position:top;width:100%}
+.ref figcaption{font-size:14px;color:var(--mute);padding:10px 4px 0;line-height:1.45}
+.ref figcaption b{display:block;color:var(--ink);font-weight:540}
+.railnav{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:24px}
+.railnav .arr{display:flex;gap:8px}
+.railnav button{font:inherit;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:18px}
+.railnav button:hover{background:var(--ink);color:#fff}
+.note{font-size:14.5px;color:var(--mute)}
+dialog{border:0;padding:0;background:transparent;max-width:min(92vw,440px);max-height:92vh}
+dialog::backdrop{background:rgba(20,19,17,.85)}
+dialog img{max-height:82vh;width:auto;border-radius:16px;margin:0 auto}
+dialog p{color:#fff;text-align:center;margin:10px 0 0;font-size:15px}
+dialog form{position:fixed;top:14px;right:14px}
+dialog form button{font:inherit;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#000;font-size:22px;cursor:pointer}
+</style>
+<section class="sec" id="referencias" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="head">
+      <h2>Referencias de clientes</h2>
+      <p>Capturas reales de mis historias destacadas en Instagram: conversaciones, avances y entregas. Toca una para verla completa.</p>
+    </div>
+    <div class="railnav">
+      <span class="note">Más en <a href="https://www.instagram.com/shopstorepue/" target="_blank" rel="noopener">@shopstorepue</a></span>
+      <div class="arr"><button type="button" id="prev" aria-label="Anterior">←</button><button type="button" id="next" aria-label="Siguiente">→</button></div>
+    </div>
+  </div>
+  <div class="rail" id="rail" tabindex="0" aria-label="Galería de referencias"></div>
+  <dialog id="dlg"><form method="dialog"><button aria-label="Cerrar">×</button></form><img id="dlgImg" alt=""><p id="dlgCap"></p></dialog>
+</section>
+
+<style>
+#proceso{border-top:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:0;padding:0;list-style:none}
+.steps li{border-top:1px solid var(--ink);padding-top:18px}
+.steps h3{font-size:21px;letter-spacing:-.02em;font-weight:540;margin-bottom:8px}
+.steps p{margin:0;color:#3f3d39;font-size:15.5px}
+.close{margin:clamp(44px,6vw,72px) 0 0;font-size:clamp(22px,2.6vw,32px);font-weight:450;letter-spacing:-.025em;line-height:1.3;max-width:900px}
+.close span{color:var(--mute)}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="proceso">
+  <div class="wrap">
+    <div class="head">
+      <h2>Cómo trabajo</h2>
+      <p>No uso plantillas. Primero entiendo tu negocio y después diseño y programo el sistema completo.</p>
+    </div>
+    <ol class="steps" id="steps"></ol>
+    <p class="close">Recomiendo lanzar cuando el sitio ya está listo en diseño y en funciones, para dar una experiencia profesional desde el primer día. <span>Y si algo falla después, me escribes.</span></p>
+  </div>
+</section>
+
+<style>
+#contacto{background:var(--dark);color:#f3f1ed}
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px)}
+#contacto h2{font-size:clamp(34px,5vw,58px)}
+#contacto .lead{font-size:17.5px;margin:18px 0 30px;max-width:440px;color:#c9c6bf}
+.direct{display:grid;gap:4px;font-size:16.5px}
+.direct a,.direct span{display:flex;align-items:center;gap:12px;text-decoration:none;min-height:44px;color:#f3f1ed}
+.direct a:hover{text-decoration:underline}
+.direct svg{width:20px;height:20px;color:#a9a59d}
+form.f{background:#262625;border-radius:20px;padding:clamp(20px,3vw,30px);display:grid;gap:14px}
+.f label{display:grid;gap:6px;font-size:14px;color:#a9a59d}
+.f input,.f select,.f textarea{font:inherit;font-size:16px;color:#f3f1ed;background:#1b1b1a;border:1px solid #3a3936;border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+.f textarea{min-height:110px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:#a9a59d;outline:none}
+.f .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.f .btn{width:100%;background:#f3f1ed;color:#171717;border-color:#f3f1ed;font-size:16px}
+.f .btn:hover{background:#fff}
+.f small{color:#8f8b84;font-size:13px}
+@media(max-width:880px){.ct{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.f .row{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="contacto">
+  <div class="wrap ct">
+    <div>
+      <h2>Hablemos de tu proyecto.</h2>
+      <p class="lead">Cuéntame de tu negocio y te respondo personalmente por WhatsApp con una propuesta para tu sitio.</p>
+      <div class="direct">
+        <a href="https://wa.me/522215886987" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.7 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1a16 16 0 0 1-6.8-6c-.5-.8-1.1-2-1.1-3.1s.6-1.8.9-2.1c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.4Z"/></svg>WhatsApp 221 588 6987</a>
+        <a href="tel:+522215886987"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>Llamar al 221 588 6987</a>
+        <a href="https://www.instagram.com/shopstorepue/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@shopstorepue</a>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Puebla, México · proyectos en todo el país</span>
+      </div>
+    </div>
+    <form class="f" id="form" novalidate>
+      <div class="row">
+        <label>Tu nombre<input id="fNombre" name="nombre" autocomplete="name" placeholder="Nombre"></label>
+        <label>Tu negocio<input id="fNegocio" name="negocio" placeholder="Nombre o giro"></label>
+      </div>
+      <label>¿Qué necesitas?
+        <select id="fTipo" name="tipo">
+          <option>Sitio web estándar ($4,000)</option>
+          <option>Sitio + mantenimiento 4 meses ($5,000)</option>
+          <option>Sitio + mantenimiento 6 meses ($6,000)</option>
+          <option>Sitio + mantenimiento 1 año ($7,500)</option>
+          <option>Sitio web para mi negocio</option>
+          <option>Tienda en línea</option>
+          <option>Configurador o funciones 3D</option>
+          <option>Cotizador o sistema a medida</option>
+          <option>Rediseño de mi sitio actual</option>
+          <option>Otro</option>
+        </select>
+      </label>
+      <label>Cuéntame un poco más<textarea id="fMsg" name="mensaje" placeholder="Qué vendes, qué te gustaría que hiciera tu sitio, páginas que te gusten…"></textarea></label>
+      <a class="btn" id="send" href="https://wa.me/522215886987" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+      <small>Se abre WhatsApp con tu mensaje listo; tú decides cuándo enviarlo.</small>
+    </form>
+  </div>
+</section>
+
+<style>
+footer{background:var(--dark);color:#8f8b84;font-size:14px;padding:0 0 34px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;border-top:1px solid #34332f;padding-top:26px}
+footer .brand{color:#f3f1ed}
+.float{position:fixed;right:16px;bottom:16px;z-index:60;width:54px;height:54px;border-radius:50%;background:#171717;color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.float svg{width:26px;height:26px}
+</style>
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#inicio"><img src="assets/logo.png" alt="" width="30" height="30">shopstorepue</a>
+    <span>Diseño y desarrollo web · Francisco Eliud López Ruiz del Sol · Puebla, México</span>
+    <a href="#inicio">Volver arriba</a>
+  </div>
+</footer>
+<a class="float" href="https://wa.me/522215886987?text=Hola%20Francisco%2C%20quiero%20informaci%C3%B3n%20para%20un%20sitio%20web" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.7 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1a16 16 0 0 1-6.8-6c-.5-.8-1.1-2-1.1-3.1s.6-1.8.9-2.1c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.4Z"/></svg></a>
+
+<script>
+{
+const ig=h=>`https://www.instagram.com/${h}/`;
+const ARR='<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+const cases=[
+ {k:'mndza',n:'MNDZA Studio',c:'Estudio de diseño gráfico',url:'https://mndzastudio.com',ig:null,
+  d:'Portafolio para un estudio de branding. Las letras y el símbolo del estudio son objetos 3D que el visitante gira con el dedo, y los proyectos se organizan por branding, papelería, espacios y prendas.',
+  t:['Logotipo 3D interactivo','Portafolio por categorías','Preguntas frecuentes']},
+ {k:'arq',n:'Arquitectura a Escala',c:'Cocinas y mobiliario a medida',url:'https://arquitecturaaescala.com.mx',ig:'arquitectura.aescala',
+  d:'El cliente arma su cocina en 3D con las medidas reales de sus paredes, prueba materiales y la manda a cotizar. Incluye catálogo de mobiliario, tienda con carrito y galería de obras.',
+  t:['Configurador de cocina 3D','Muestrario de materiales','Carrito y cotización']},
+ {k:'xan',n:'Xan Cerámica',c:'Bajo esmaltes y color cerámico',url:'https://xanceramica.com.mx',ig:'xanceramica',
+  d:'Tienda en línea para colores cerámicos hechos a mano, con muestrario de tonos, guía para usar bajo esmalte, galería de piezas y envíos a todo México.',
+  t:['Tienda en línea','Muestrario de colores','Guía de uso']},
+ {k:'rca',n:'RCA Online',c:'Refacciones y reparación de celulares',url:'https://rcaonline.com.mx',ig:'rca_repair1',
+  d:'Buscador por modelo de equipo, catálogo de refacciones, cursos de RCA Academy, dos sucursales con horario en vivo y WhatsApp por línea de atención.',
+  t:['Buscador por modelo','Cursos en línea','Sucursales y horarios']},
+ {k:'msw',n:'MS Woodworks',c:'Carpintería fina en San Luis Potosí',url:'https://mswoodworksslp.com/',ig:'mswoodworksslp',
+  d:'Catálogo de mesas y tablas de madera maciza con precio por pieza, configurador de mesa y solicitud de cotización: el taller confirma todo antes de fabricar.',
+  t:['Configurador de mesa','Precios por pieza','Solicitud de cotización']}
+];
+document.getElementById('cases').innerHTML=cases.map(p=>`
+ <article class="case">
+  <div class="shots">
+   <div class="browser"><div class="bar"><i></i><i></i><i></i><span>${p.url.replace('https://','').replace(/\/$/,'')}</span></div><img src="assets/d-${p.k}.jpg" alt="Sitio de ${p.n} en computadora" loading="lazy"></div>
+   <div class="phone"><img src="assets/m-${p.k}.jpg" alt="Sitio de ${p.n} en celular" loading="lazy"></div>
+  </div>
+  <div class="info">
+   <p class="c">${p.c}</p><h3>${p.n}</h3><p class="d">${p.d}</p>
+   <ul class="chips">${p.t.map(t=>`<li>${t}</li>`).join('')}</ul>
+   <div class="links"><a class="btn fill" href="${p.url}" target="_blank" rel="noopener">Visitar sitio ${ARR}</a>${p.ig?`<a class="btn ghost" href="${ig(p.ig)}" target="_blank" rel="noopener">@${p.ig}</a>`:''}</div>
+  </div>
+ </article>`).join('');
+
+const more=[
+ {k:'leana',n:'Leana',c:'Moda con bordado artesanal mexicano',url:'https://leana.com.mx',ig:'doralileanaoficial'},
+ {k:'incognito',n:'Incognito Caps',c:'Gorras premium y ediciones limitadas',url:'https://incognitocaps.com',ig:'incognitocaps'},
+ {k:'prana',n:'Prana Boutique',c:'Ropa, calzado y accesorios para mujer',url:'https://pranaboutique.com.mx',ig:'prana.mexico'},
+ {k:'casas',n:'Casas de Madera',c:'Muebles de madera maciza en Puebla',url:'https://casademadera.mx',ig:'casasdemadera.mx'},
+ {k:'droppix',n:'Droppix',c:'Compras internacionales con envío a México',url:'https://droppix.com.mx',ig:null},
+ {k:'savanna',n:'Savanna',c:'Bolsas, calzado y moda con meses sin intereses',url:'https://savannaonline.com.mx',ig:'savanna.gdl'},
+ {k:'eddys',n:'Publicitaria Eddy’s',c:'Uniformes, bordados y gorras',url:'https://publicitariaeddys.com',ig:null},
+ {k:'london',n:'London Hanss',c:'Ropa importada de USA y Europa',url:'https://londonhanss.com',ig:'londonhanss'},
+ {k:'may',n:'MAY Clothing',c:'Surf, beachwear y streetwear',url:'https://maycoshop.com.mx',ig:'mayshop725'}
+];
+document.getElementById('grid').innerHTML=more.map(p=>`
+ <article class="card"><a class="shot" href="${p.url}" target="_blank" rel="noopener" tabindex="-1"><img src="assets/d-${p.k}.jpg" alt="Sitio de ${p.n}" loading="lazy"></a>
+  <div class="b"><h3>${p.n}</h3><p>${p.c}</p>
+  <div class="l"><a href="${p.url}" target="_blank" rel="noopener">Ver sitio ${ARR}</a>${p.ig?`<a href="${ig(p.ig)}" target="_blank" rel="noopener">@${p.ig}</a>`:''}</div></div></article>`).join('');
+
+document.getElementById('clients').insertAdjacentHTML('beforeend',[...cases,...more].map(p=>`<span>${p.n}</span>`).join(''));
+
+const feats=[
+ ['Configuradores 3D','El cliente diseña su producto con medidas reales y lo ve en 3D antes de cotizar.','Arquitectura a Escala','https://arquitecturaaescala.com.mx'],
+ ['Marca en 3D','Logotipos y objetos que se giran con el dedo dentro del sitio.','MNDZA Studio','https://mndzastudio.com'],
+ ['Tiendas en línea','Catálogo, carrito, variantes, inventario y envíos a todo México.','Xan Cerámica','https://xanceramica.com.mx'],
+ ['Pagos y meses sin intereses','Tarjeta, transferencia o Mercado Pago, con confirmación automática.','Savanna','https://savannaonline.com.mx'],
+ ['Cotizadores a medida','Precios por pieza y solicitudes que llegan completas, sin cobrar antes de confirmar.','MS Woodworks','https://mswoodworksslp.com/'],
+ ['Buscadores por modelo','El cliente encuentra la refacción exacta escribiendo el modelo de su equipo.','RCA Online','https://rcaonline.com.mx'],
+ ['Cursos y capacitación','Secciones de cursos dentro del mismo sitio.','RCA Academy','https://rcaonline.com.mx'],
+ ['Sucursales y horarios en vivo','Cómo llegar y si la tienda está abierta en este momento.','RCA Online','https://rcaonline.com.mx'],
+ ['WhatsApp integrado','Botones por línea de atención y mensajes que llegan con el pedido listo.','Publicitaria Eddy’s','https://publicitariaeddys.com'],
+ ['Sitio autoadministrable','Te enseño a cargar productos, cambiar precios y métodos de pago por tu cuenta.','Todos los proyectos','#proceso']
+];
+document.getElementById('flist').innerHTML=feats.map(([t,d,ex,u])=>`<div class="frow"><h3>${t}</h3><p>${d}</p><a href="${u}"${u[0]==='#'?'':' target="_blank" rel="noopener"'}>Ejemplo: ${ex}</a></div>`).join('');
+
+const refs=[
+ ['Arranque de proyecto','Cliente satisfecho'],['Asesoría incluida','Aprenden a manejar su propia página'],['Sitio publicado','“Todo está increíble”'],
+ ['Incognito Caps','Banners para cada modelo de gorra'],['Xan Cerámica','Avance de la tienda en línea'],['RCA Online','Carpeta de asesoramiento del sitio'],
+ ['Xan Cerámica','“Está quedando muy bonita la página”'],['Cliente','Gracias por el trabajo bien hecho'],['Keity.fit','“Se ve pro”'],
+ ['Cliente','Atención personalizada'],['Render 3D','Logotipo modelado en 3D'],['Arquitectura a Escala','Diseñador de cocinas 3D'],
+ ['Arquitectura a Escala','Configurador por tipo de cocina'],['Joyería','Catálogo de anillos en línea']
+];
+const rail=document.getElementById('rail'),src=i=>`assets/r-${String(i+1).padStart(2,'0')}.jpg`;
+rail.innerHTML=refs.map(([a,b],i)=>`<figure class="ref"><button type="button" data-i="${i}" aria-label="Ver captura: ${a}"><img src="${src(i)}" alt="Captura de historia de Instagram: ${a}" loading="lazy"></button><figcaption><b>${a}</b>${b}</figcaption></figure>`).join('');
+const dlg=document.getElementById('dlg');
+rail.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;const im=document.getElementById('dlgImg');im.src=src(i);im.alt=refs[i][0];document.getElementById('dlgCap').textContent=refs[i][0]+' · '+refs[i][1];dlg.showModal()});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+const step=d=>{const w=rail.querySelector('.ref').offsetWidth+16;rail.scrollBy({left:d*w*2,behavior:'smooth'})};
+document.getElementById('prev').onclick=()=>step(-1);document.getElementById('next').onclick=()=>step(1);
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){step(1);e.preventDefault()}if(e.key==='ArrowLeft'){step(-1);e.preventDefault()}});
+
+const steps=[
+ ['Entiendo tu negocio','Platicamos qué vendes, cómo cotizas y qué páginas te gustan como referencia.'],
+ ['Primer avance','Al iniciar te entrego un avance del 50% del sitio para que revises el diseño y cómo funciona.'],
+ ['Ajustes a tu gusto','Adaptamos diseño y funciones según tus preferencias, hasta que quede como lo tienes en mente.'],
+ ['Luz verde y lanzamiento','Cuando confirmas que está listo para vender, configuro dominio y servidor, lanzamos y te enseño a manejarlo.']
+];
+document.getElementById('steps').innerHTML=steps.map(([t,d])=>`<li><h3>${t}</h3><p>${d}</p></li>`).join('');
+
+const hd=document.querySelector('header');addEventListener('scroll',()=>hd.classList.toggle('s',scrollY>10),{passive:true});
+
+const send=document.getElementById('send'),f=id=>document.getElementById(id).value.trim();
+const build=()=>{const l=['Hola Francisco, vi tu portafolio de Shopstorepue.'];
+ if(f('fNombre'))l.push('Soy '+f('fNombre')+(f('fNegocio')?' de '+f('fNegocio'):'')+'.');else if(f('fNegocio'))l.push('Mi negocio: '+f('fNegocio')+'.');
+ l.push('Me interesa: '+f('fTipo')+'.');if(f('fMsg'))l.push(f('fMsg'));
+ send.href='https://wa.me/522215886987?text='+encodeURIComponent(l.join('\n'));};
+document.getElementById('form').addEventListener('input',build);document.getElementById('form').addEventListener('submit',e=>e.preventDefault());build();
+const plans=[['4 meses',5000,'cuatro meses de mantenimiento'],['6 meses',6000,'seis meses de mantenimiento'],['1 año',7500,'un año de mantenimiento']];
+const terms=document.getElementById('terms'),mtBtn=document.getElementById('mtBtn');
+const setPlan=i=>{const [n,p,l]=plans[i];document.getElementById('mtPrice').textContent='$'+p.toLocaleString('en-US');document.getElementById('mtLabel').textContent='MXN · '+l;
+ terms.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ mtBtn.href='https://wa.me/522215886987?text='+encodeURIComponent(`Hola Francisco, me interesa el plan de sitio web con dominio y mantenimiento de ${n} ($${p.toLocaleString('en-US')} MXN).`)};
+terms.innerHTML=plans.map(([n])=>`<button type="button">${n}</button>`).join('');
+terms.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setPlan([...terms.children].indexOf(b))});setPlan(2);
+window.__cases=cases;
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+if(window.THREE){
+const T=THREE,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,DPR=Math.min(devicePixelRatio,1.75);
+
+/* shared helpers */
+const rr=(w,h,r)=>{const s=new T.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s};
+const slab=(w,d,t,r,b,mat)=>{const g=new T.ExtrudeGeometry(rr(w,d,r),{depth:t,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelSegments:4,curveSegments:18});g.center();g.rotateX(-Math.PI/2);const m=new T.Mesh(g,mat);m.castShadow=true;m.receiveShadow=true;return m};
+const studioEnv=R=>{const c=document.createElement('canvas');c.width=1024;c.height=512;const x=c.getContext('2d');
+ const g=x.createLinearGradient(0,0,0,512);g.addColorStop(0,'#fbfaf7');g.addColorStop(.48,'#d9d5ce');g.addColorStop(.52,'#b9b4ac');g.addColorStop(1,'#8e8a83');x.fillStyle=g;x.fillRect(0,0,1024,512);
+ x.fillStyle='#ffffff';x.fillRect(90,70,260,150);x.fillRect(600,40,320,110);x.globalAlpha=.6;x.fillRect(420,180,120,90);
+ const t=new T.CanvasTexture(c);t.mapping=T.EquirectangularReflectionMapping;t.encoding=T.sRGBEncoding;const p=new T.PMREMGenerator(R);const e=p.fromEquirectangular(t).texture;p.dispose();return e};
+const mkRenderer=cv=>{const R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(DPR);R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;return R};
+const mkLights=(S,R)=>{S.environment=studioEnv(R);S.add(new T.HemisphereLight(0xffffff,0xc9c4bb,.55));const d=new T.DirectionalLight(0xffffff,1.15);d.position.set(3,7,5);d.castShadow=true;d.shadow.mapSize.set(1536,1536);const sc=d.shadow.camera;sc.left=-5;sc.right=5;sc.top=5;sc.bottom=-5;sc.near=1;sc.far=20;d.shadow.radius=6;d.shadow.bias=-.0004;S.add(d);
+ const gr=new T.Mesh(new T.PlaneGeometry(40,40),new T.ShadowMaterial({opacity:.16}));gr.rotation.x=-Math.PI/2;gr.receiveShadow=true;S.add(gr)};
+const fit=(cv,R,C,fn)=>{const f=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();fn&&fn(w,h)};new ResizeObserver(f).observe(cv);f()};
+const seen=el=>{const s={on:false};new IntersectionObserver(([e])=>s.on=e.isIntersecting,{rootMargin:'100px'}).observe(el);return s};
+const loadImg=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u});
+
+/* ---------- HERO: laptop + phone ---------- */
+const cv=document.getElementById('dev'),R=mkRenderer(cv),S=new T.Scene(),C=new T.PerspectiveCamera(30,1,.1,100);
+mkLights(S,R);
+const rig=new T.Group();S.add(rig);
+const alu=new T.MeshStandardMaterial({color:0x9c9da1,metalness:.9,roughness:.34});
+const graph=new T.MeshStandardMaterial({color:0x2b2b2e,metalness:.8,roughness:.38});
+// base
+const BW=3.1,BD=2.12,BT=.075,bb=.018,top=BT+bb*2;
+const base=slab(BW,BD,BT,.14,bb,alu);base.position.y=top/2;rig.add(base);
+// keyboard texture
+const kc=document.createElement('canvas');kc.width=1024;kc.height=400;{const x=kc.getContext('2d');x.fillStyle='#2a2a2c';x.fillRect(0,0,1024,400);
+ const rows=[14,14,13,12,11];let y=18;rows.forEach((n,ri)=>{const kw=(1024-40-(n-1)*8)/n;for(let i=0;i<n;i++){x.fillStyle='#161617';x.beginPath();const px=20+i*(kw+8);x.roundRect?x.roundRect(px,y,kw,58,8):x.rect(px,y,kw,58);x.fill()}y+=72});}
+const kt=new T.CanvasTexture(kc);kt.encoding=T.sRGBEncoding;kt.anisotropy=4;
+const kb=new T.Mesh(new T.PlaneGeometry(2.6,1.0),new T.MeshStandardMaterial({map:kt,roughness:.7,metalness:.2}));kb.rotation.x=-Math.PI/2;kb.position.set(0,top+.002,-.36);kb.receiveShadow=true;rig.add(kb);
+const tp=new T.Mesh(new T.ShapeGeometry(rr(1.1,.68,.06)),new T.MeshStandardMaterial({color:0xb9b9bd,metalness:.7,roughness:.3}));tp.rotation.x=-Math.PI/2;tp.position.set(0,top+.002,.6);rig.add(tp);
+// lid
+const hinge=new T.Group();hinge.position.set(0,top,-BD/2+.02);rig.add(hinge);
+const LH=2.05,LT=.04,lb=.012;
+const lid=slab(BW,LH,LT,.14,lb,alu);lid.position.z=LH/2;hinge.add(lid);
+const bez=new T.Mesh(new T.ShapeGeometry(rr(BW-.08,LH-.08,.11)),new T.MeshStandardMaterial({color:0x0d0d0e,roughness:.25,metalness:.1}));
+bez.rotation.x=Math.PI/2;bez.position.set(0,-(LT/2+lb)-.002,LH/2);hinge.add(bez);
+const scrMat=new T.MeshBasicMaterial({color:0xffffff,toneMapped:false});
+const SW=2.84,SH=SW/1.6;
+const scr=new T.Mesh(new T.PlaneGeometry(SW,SH),scrMat);scr.rotation.x=Math.PI/2;scr.position.set(0,-(LT/2+lb)-.004,LH/2+.03);hinge.add(scr);
+hinge.rotation.x=-1.88;
+// phone
+const pOuter=new T.Group(),pInner=new T.Group();pOuter.add(pInner);rig.add(pOuter);
+const PW=.9,PH=1.86,PT=.06,pb=.014;
+const ph=slab(PW,PH,PT,.15,pb,graph);pInner.add(ph);
+const pScrMat=new T.MeshBasicMaterial({color:0xffffff,toneMapped:false,transparent:true});
+const pscr=new T.Mesh(new T.PlaneGeometry(PW-.07,PH-.07),pScrMat);pscr.rotation.x=-Math.PI/2;pscr.position.y=PT/2+pb+.002;pInner.add(pscr);
+pInner.rotation.x=Math.PI/2-.16;pInner.position.y=PH/2*Math.cos(.16)+.02;
+pOuter.position.set(2.15,0,.75);pOuter.rotation.y=-.42;
+// textures
+const cases=window.__cases||[];const dTex=[],mTex=[];
+const phoneCanvas=img=>{const c=document.createElement('canvas');c.width=420;c.height=Math.round(420*(PH-.07)/(PW-.07));const x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,c.width,c.height);
+ x.save();x.beginPath();const r=44;x.moveTo(r,0);x.arcTo(c.width,0,c.width,c.height,r);x.arcTo(c.width,c.height,0,c.height,r);x.arcTo(0,c.height,0,0,r);x.arcTo(0,0,c.width,0,r);x.clip();
+ if(img){const s=c.width/img.width;x.drawImage(img,0,0,img.width,img.height,0,0,c.width,img.height*s)}x.restore();const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=4;return t};
+const deskCanvas=img=>{const c=document.createElement('canvas');c.width=1280;c.height=800;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1280,800);if(img){const s=1280/img.width;x.drawImage(img,0,0,1280,img.height*s)}const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=8;return t};
+let cur=0,fade=1,target=0,switching=false;
+const tabs=document.getElementById('tabs');
+tabs.innerHTML=cases.map((p,i)=>`<button role="tab" aria-selected="${i===0}" data-i="${i}">${p.n}</button>`).join('')+`<a id="tabLink" href="${cases[0]?.url||'#'}" target="_blank" rel="noopener">Visitar sitio ↗</a>`;
+const show=i=>{target=i;switching=true;tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',+b.dataset.i===i));const a=document.getElementById('tabLink');if(a)a.href=cases[i].url};
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show(+b.dataset.i);last=performance.now()});
+Promise.all(cases.map(p=>Promise.all([loadImg('assets/d-'+p.k+'.jpg'),loadImg('assets/m-'+p.k+'.jpg')]))).then(list=>{
+ list.forEach(([d,m],i)=>{dTex[i]=deskCanvas(d);mTex[i]=phoneCanvas(m)});scrMat.map=dTex[0];pScrMat.map=mTex[0];scrMat.needsUpdate=pScrMat.needsUpdate=true});
+// interaction
+let drag=false,lx=0,ly=0,yaw=0,pitch=0,vy=0,last=performance.now();
+cv.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;ly=e.clientY});
+addEventListener('pointerup',()=>drag=false);
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-lx)*.006;pitch+=(e.clientY-ly)*.003;yaw=Math.max(-1.1,Math.min(1.1,yaw));pitch=Math.max(-.18,Math.min(.25,pitch));lx=e.clientX;ly=e.clientY;document.getElementById('devHint').style.opacity=0});
+const look=new T.Vector3(.35,.95,0);
+fit(cv,R,C,(w,h)=>{const a=w/h;C.position.set(0,2.5,a<1.25?8.5:7.4);C.fov=30;C.updateProjectionMatrix();look.set(.45,1,0)});
+const hv=seen(cv),clk=new T.Clock();
+(function loop(){requestAnimationFrame(loop);if(!hv.on)return;const dt=Math.min(clk.getDelta(),.05),t=clk.elapsedTime;
+ if(!drag){yaw*=.97;pitch*=.95}
+ const auto=calm?0:Math.sin(t*.35)*.22;
+ rig.rotation.y+=((-.28+auto+yaw)-rig.rotation.y)*.08;
+ const cp=pitch;C.lookAt(look);C.position.y+=((2.5+cp*6)-C.position.y)*.08;
+ if(!calm&&performance.now()-last>5200&&cases.length){show((target+1)%cases.length);last=performance.now()}
+ if(switching){fade-=dt*4;if(fade<=0){fade=0;cur=target;if(dTex[cur]){scrMat.map=dTex[cur];pScrMat.map=mTex[cur];scrMat.needsUpdate=pScrMat.needsUpdate=true}switching=false}}
+ else if(fade<1)fade=Math.min(1,fade+dt*3);
+ scrMat.color.setScalar(.04+.96*fade);pScrMat.color.setScalar(.04+.96*fade);
+ R.render(S,C)})();
+
+/* ---------- CONFIGURATOR: table ---------- */
+const tc=document.getElementById('tbl'),TR=mkRenderer(tc),TS=new T.Scene(),TC=new T.PerspectiveCamera(30,1,.1,100);
+mkLights(TS,TR);
+const woods={
+ 'Nogal':['#4a2f1f','#24140b','#6a4630'],
+ 'Encino':['#a27a4c','#6e4d2c','#bf9667'],
+ 'Parota':['#6e4128','#3d2010','#8d5838'],
+ 'Cedro':['#8c4f35','#55291a','#a8674a']
+};
+const bases={'Patas rectas':'#000','Base de acero negro':'#1d1d1d','Base de acero natural':'#b9b9bd'};
+const woodTex=k=>{const [b,d,l]=woods[k];const c=document.createElement('canvas');c.width=2048;c.height=512;const x=c.getContext('2d');x.fillStyle=b;x.fillRect(0,0,2048,512);
+ let s=k.length*977;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+ for(let i=0;i<220;i++){const y0=rnd()*512,amp=4+rnd()*14,fq=.002+rnd()*.004,ph=rnd()*6;x.strokeStyle=rnd()<.7?d:l;x.globalAlpha=.06+rnd()*.22;x.lineWidth=.6+rnd()*(k==='Parota'?5:3);x.beginPath();for(let X=0;X<=2048;X+=16){const Y=y0+Math.sin(X*fq+ph)*amp+Math.sin(X*.0007+i)*10;X?x.lineTo(X,Y):x.moveTo(X,Y)}x.stroke()}
+ x.globalAlpha=1;const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;return t};
+const wTex={};
+const st={wood:'Nogal',base:'Patas rectas',len:180};
+const table=new T.Group();TS.add(table);
+const disposeAll=g=>{g.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.map=null;o.material.dispose()}});g.clear()};
+const buildTable=()=>{disposeAll(table);const L=st.len/100,W=.9,H=.75,TT=.04;
+ const tex=wTex[st.wood]||(wTex[st.wood]=woodTex(st.wood));tex.repeat.set(1/2.4,1/.9*1.1);
+ const wm=new T.MeshStandardMaterial({map:tex,roughness:.48,metalness:0,color:0xffffff,envMapIntensity:.6});
+ const topM=slab(L,W,TT,.03,.008,wm);topM.position.y=H-TT/2-.008;table.add(topM);
+ const lh=H-TT-.016;
+ if(st.base==='Patas rectas'){const lm=new T.MeshStandardMaterial({map:tex,roughness:.5});[[1,1],[1,-1],[-1,1],[-1,-1]].forEach(([a,b])=>{const g=new T.BoxGeometry(.065,lh,.065);const m=new T.Mesh(g,lm);m.position.set(a*(L/2-.13),lh/2,b*(W/2-.1));m.castShadow=true;table.add(m)});
+  const ap=new T.Mesh(new T.BoxGeometry(L-.3,.07,.03),lm);ap.position.set(0,lh-.04,W/2-.1);ap.castShadow=true;table.add(ap);const ap2=ap.clone();ap2.position.z*=-1;table.add(ap2)}
+ else{const steel=st.base==='Base de acero natural';const mm=new T.MeshStandardMaterial({color:bases[st.base],metalness:steel?1:.4,roughness:steel?.28:.55});
+  [-1,1].forEach(a=>{const x=a*(L/2-.2),add=(w,h,d,px,py,pz)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),mm);m.position.set(px,py,pz);m.castShadow=true;table.add(m)};
+   add(.05,lh,.05,x,lh/2,W/2-.12);add(.05,lh,.05,x,lh/2,-(W/2-.12));add(.05,.05,W-.18,x,lh-.025,0);add(.06,.03,W-.14,x,.015,0)})}
+ document.getElementById('spec').textContent=`Mesa de ${st.len} × 90 cm · ${st.wood}`;
+ document.getElementById('oLenV').textContent=st.len+' cm'};
+const seg=(id,list,key,dot)=>{const el=document.getElementById(id);el.innerHTML=list.map(n=>`<button type="button" aria-pressed="${st[key]===n}">${dot?`<i style="background:${dot(n)}"></i>`:''}${n}</button>`).join('');
+ el.onclick=e=>{const b=e.target.closest('button');if(!b)return;st[key]=b.textContent;el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));buildTable()}};
+seg('oWood',Object.keys(woods),'wood',n=>woods[n][0]);
+seg('oBase',Object.keys(bases),'base',n=>n==='Patas rectas'?woods[st.wood][0]:bases[n]);
+const lenIn=document.getElementById('oLen');lenIn.addEventListener('input',()=>{st.len=+lenIn.value;buildTable()});st.len=+lenIn.value;
+buildTable();
+let tdrag=false,tx0=0,tyaw=0,tv=0;
+tc.addEventListener('pointerdown',e=>{tdrag=true;tx0=e.clientX});addEventListener('pointerup',()=>tdrag=false);
+tc.addEventListener('pointermove',e=>{if(!tdrag)return;tv=(e.clientX-tx0)*.008;tx0=e.clientX});
+fit(tc,TR,TC,(w,h)=>{const a=w/h;TC.position.set(0,1.75,a<1.25?4.3:3.7)});
+const tvis=seen(tc),tclk=new T.Clock();
+(function tl(){requestAnimationFrame(tl);if(!tvis.on)return;const dt=Math.min(tclk.getDelta(),.05);
+ tyaw+=tv+(tdrag||calm?0:.18*dt);tv*=.9;table.rotation.y=tyaw-.5;TC.lookAt(0,.45,0);TR.render(TS,TC)})();
+}
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

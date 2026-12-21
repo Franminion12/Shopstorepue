@@ -147,7 +147,7 @@ header:not(.lt) .btn:hover span{color:#141414}
 <style>
 #galeria{background:var(--bg2);padding-bottom:clamp(60px,8vw,110px);overflow:hidden}
 .ringbox{position:relative;height:min(60svh,600px);margin-top:-20px}
-@media(max-width:700px){.ringbox{height:40svh;margin-top:-24px}.ringui{margin-top:0}}
+@media(max-width:700px){.ringbox{height:40svh;margin-top:-36px}.ringui{margin-top:0}}
 #ring{width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
 #ring:active{cursor:grabbing}
 .ringui{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px;margin-top:-40px;position:relative}
@@ -686,7 +686,7 @@ const ray=new T.Raycaster(),v2=new T.Vector2();
 cv.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;tgt=null;vel=0;down=[e.clientX,e.clientY]});
 cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lx;lx=e.clientX;vel=dx*.0045;rot+=vel});
 addEventListener('pointerup',e=>{if(!drag)return;drag=false;idle=0;if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<6){const r=cv.getBoundingClientRect();v2.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(v2,C);const hit=ray.intersectObjects(ring.children,true).find(o=>o.object.userData.i!==undefined);if(hit)goTo(hit.object.userData.i)}down=null});
-fit(cv,R,C,(W,H)=>{const a=W/H,d=a<.9?RAD+5.8:RAD+6.2;if(a<1.45){C.fov=34;C.position.set(0,1.12,RAD+Math.max(2.9,2.3/(2*Math.tan(17*Math.PI/180)*a)));C.lookAt(0,.8,0)}else{C.fov=30;C.position.set(0,1.55,RAD+4.8);C.lookAt(0,.72,0)}C.updateProjectionMatrix()});
+fit(cv,R,C,(W,H)=>{const a=W/H,d=a<.9?RAD+5.8:RAD+6.2;if(a<1.45){C.fov=34;C.position.set(0,1.12,RAD+Math.max(2.9,2.3/(2*Math.tan(17*Math.PI/180)*a)));C.lookAt(0,.66,0)}else{C.fov=30;C.position.set(0,1.55,RAD+4.8);C.lookAt(0,.72,0)}C.updateProjectionMatrix()});
 const vis=seen(cv);
 (function loop(){requestAnimationFrame(loop);if(!vis.on)return;
  if(!drag){if(tgt!==null){rot+=(tgt-rot)*.08;if(Math.abs(tgt-rot)<.0005){rot=tgt;tgt=null}}else{rot+=vel;vel*=.94;idle++;if(Math.abs(vel)<.0004){if(idle>150&&!calm){rot-=.0016}else if(idle>20&&idle<=150){const n=Math.round(-rot/step);rot+=(-n*step-rot)*.06}}}}

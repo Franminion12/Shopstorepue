@@ -253,6 +253,12 @@ header .btn:hover{background:#fff;color:#000}
 .pay{border-top:1px solid #34332f;padding-top:16px;font-size:14.5px;color:#c9c5bd;margin:0}
 .pay b{color:var(--paper);font-weight:500}
 .prnote{margin:18px 0 0;font-size:14.5px;color:var(--mute)}
+.plan.cx{grid-column:1/-1;background:var(--card);border:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px 48px;align-items:start}
+.plan.cx .left{display:flex;flex-direction:column;gap:16px}
+.plan.cx .price b{font-size:clamp(36px,3.8vw,52px)}
+.plan.cx ul{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px}
+@media(max-width:900px){.plan.cx{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.plan.cx ul{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.pr{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.plan.mt ul{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -263,7 +269,7 @@ header .btn:hover{background:#fff;color:#000}
       <article class="plan std">
         <p class="k">Sitio web estándar</p>
         <h3>Página para vender en línea</h3>
-        <div class="price"><b>$4,000</b><span>MXN · cubre un año de funcionamiento</span></div>
+        <div class="price"><b>$3,500</b><span>MXN · cubre un año de funcionamiento</span></div>
         <ul>
           <li>Desarrollo del sitio con funciones estándar</li>
           <li>Integración de APIs: base de datos y autenticación</li>
@@ -271,7 +277,7 @@ header .btn:hover{background:#fff;color:#000}
           <li>1 año de hospedaje incluido</li>
           <li>Asesoramiento básico</li>
         </ul>
-        <a class="btn ghost" href="https://wa.me/522215886987?text=Hola%20Francisco%2C%20me%20interesa%20el%20sitio%20web%20est%C3%A1ndar%20de%20%244%2C000" target="_blank" rel="noopener">Quiero este</a>
+        <a class="btn ghost" href="https://wa.me/522215886987?text=Hola%20Francisco%2C%20me%20interesa%20el%20sitio%20web%20est%C3%A1ndar%20de%20%243%2C500" target="_blank" rel="noopener">Quiero este</a>
       </article>
       <article class="plan mt">
         <p class="k">Creación de sitio web, dominio y mantenimiento</p>
@@ -293,8 +299,27 @@ header .btn:hover{background:#fff;color:#000}
         <p class="pay"><b>Pagas en dos partes.</b> Con el 50% al iniciar recibes un avance del 50% del sitio para revisar diseño y funciones. El otro 50% se liquida cuando me das luz verde y el sitio está listo para vender.</p>
         <a class="btn" id="mtBtn" href="https://wa.me/522215886987" target="_blank" rel="noopener">Quiero este plan</a>
       </article>
+      <article class="plan cx">
+        <div class="left">
+          <p class="k">Proyectos complejos</p>
+          <h3>Sistemas y sitios a la medida</h3>
+          <div class="price"><b>Por cotización</b></div>
+          <p style="margin:0;color:#3e3c38">Para proyectos que necesitan funciones fuera de lo estándar. Platicamos lo que necesitas y te envío una propuesta con alcance, tiempos y costo.</p>
+          <a class="btn fill" href="https://wa.me/522215886987?text=Hola%20Francisco%2C%20quiero%20cotizar%20un%20proyecto%20a%20la%20medida" target="_blank" rel="noopener">Solicitar cotización</a>
+        </div>
+        <ul>
+          <li>Configuradores y visores 3D de productos</li>
+          <li>Cotizadores con precios por medida o pieza</li>
+          <li>Plataformas con cuentas de clientes</li>
+          <li>Paneles de administración a la medida</li>
+          <li>Integraciones con pagos, envíos o inventarios</li>
+          <li>Reservas, citas o subastas en línea</li>
+          <li>Catálogos grandes y multisucursal</li>
+          <li>Apps web y CRM para tu equipo</li>
+        </ul>
+      </article>
     </div>
-    <p class="prnote">¿Necesitas algo fuera de estos paquetes, como un configurador 3D o un sistema a medida? <a href="#contacto">Escríbeme</a> y lo cotizamos.</p>
+    <p class="prnote">¿No sabes qué plan te conviene? <a href="#contacto">Escríbeme</a> y te recomiendo el adecuado para tu negocio.</p>
   </div>
 </section>
 
@@ -388,10 +413,11 @@ form.f{background:#1b1b1a;border-radius:22px;padding:clamp(20px,3vw,32px);displa
       </div>
       <label>¿Qué necesitas?
         <select id="fTipo" name="tipo">
-          <option>Sitio web estándar ($4,000)</option>
+          <option>Sitio web estándar ($3,500)</option>
           <option>Sitio + mantenimiento 4 meses ($5,000)</option>
           <option>Sitio + mantenimiento 6 meses ($6,000)</option>
           <option>Sitio + mantenimiento 1 año ($7,500)</option>
+          <option>Proyecto complejo (cotización)</option>
           <option>Configurador o funciones 3D</option>
           <option>Cotizador o sistema a medida</option>
           <option>Otro</option>

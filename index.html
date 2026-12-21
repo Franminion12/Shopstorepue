@@ -686,7 +686,7 @@ const ray=new T.Raycaster(),v2=new T.Vector2();
 cv.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;tgt=null;vel=0;down=[e.clientX,e.clientY]});
 cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lx;lx=e.clientX;vel=dx*.0045;rot+=vel});
 addEventListener('pointerup',e=>{if(!drag)return;drag=false;idle=0;if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<6){const r=cv.getBoundingClientRect();v2.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(v2,C);const hit=ray.intersectObjects(ring.children,true).find(o=>o.object.userData.i!==undefined);if(hit)goTo(hit.object.userData.i)}down=null});
-fit(cv,R,C,(W,H)=>{const a=W/H,d=a<.9?RAD+5.8:RAD+6.2;if(a<.9){C.fov=34;C.position.set(0,1.3,RAD+Math.max(3.4,2.2/(2*Math.tan(17*Math.PI/180)*a)));C.lookAt(0,.82,0)}else{C.fov=30;C.position.set(0,1.55,RAD+4.8);C.lookAt(0,.72,0)}C.updateProjectionMatrix()});
+fit(cv,R,C,(W,H)=>{const a=W/H,d=a<.9?RAD+5.8:RAD+6.2;if(a<1.45){C.fov=34;C.position.set(0,1.12,RAD+Math.max(2.9,2.3/(2*Math.tan(17*Math.PI/180)*a)));C.lookAt(0,.8,0)}else{C.fov=30;C.position.set(0,1.55,RAD+4.8);C.lookAt(0,.72,0)}C.updateProjectionMatrix()});
 const vis=seen(cv);
 (function loop(){requestAnimationFrame(loop);if(!vis.on)return;
  if(!drag){if(tgt!==null){rot+=(tgt-rot)*.08;if(Math.abs(tgt-rot)<.0005){rot=tgt;tgt=null}}else{rot+=vel;vel*=.94;idle++;if(Math.abs(vel)<.0004){if(idle>150&&!calm){rot-=.0016}else if(idle>20&&idle<=150){const n=Math.round(-rot/step);rot+=(-n*step-rot)*.06}}}}
@@ -727,7 +727,7 @@ let tdrag=false,tx0=0,yaw=0,tv=0;
 tc.addEventListener('pointerdown',e=>{tdrag=true;tx0=e.clientX});addEventListener('pointerup',()=>tdrag=false);
 tc.addEventListener('pointermove',e=>{if(!tdrag)return;tv=(e.clientX-tx0)*.008;tx0=e.clientX});
 let ta=1.25;fit(tc,TR,TC,(W,H)=>{ta=W/H;TC.fov=30;TC.updateProjectionMatrix()});
-const camZ=()=>Math.max(3.4,(st.len/100+.75)/(2*Math.tan(15*Math.PI/180)*Math.min(ta,1.6)));TC.position.set(0,1.75,camZ());
+const camZ=()=>Math.max(3.2,(st.len/100+.4)/(2*Math.tan(15*Math.PI/180)*Math.min(ta,1.6)));TC.position.set(0,1.75,camZ());
 const vis=seen(tc);
 (function loop(){requestAnimationFrame(loop);if(!vis.on)return;yaw+=tv+(tdrag||calm?0:.003);tv*=.9;table.rotation.y=yaw-.5;const z=camZ();TC.position.z+=(z-TC.position.z)*.08;TC.position.y=1.2+z*.15;TC.lookAt(0,.42,0);TR.render(TS,TC)})();
 });

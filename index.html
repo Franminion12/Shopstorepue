@@ -104,6 +104,7 @@ header:not(.lt) .btn:hover span{color:#141414}
     <canvas id="dev" aria-label="Laptop y celular en 3D que muestran los sitios web de los clientes"></canvas>
     <img class="fallback" src="assets/d-arq.jpg" alt="Sitio de Arquitectura a Escala">
     <div class="layer" id="intro">
+      <a class="hpromo" href="#precios">Promo de cierre de año · planes desde $4,500</a>
       <p class="kick" style="color:#a7a39b">Diseño y desarrollo web · Puebla, México</p>
       <h1>Sitios web hechos a la medida.</h1>
       <p class="sub">Diseño y programo cada proyecto desde cero: tiendas en línea, configuradores 3D y sistemas pensados para la forma en que vende cada negocio.</p>
@@ -278,6 +279,13 @@ header:not(.lt) .btn:hover span{color:#141414}
 .price b{font-family:var(--disp);font-size:clamp(48px,5.4vw,72px);font-weight:500;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
 .price span{font-size:14.5px;color:var(--mute)}
 .plan.mt .price span{color:#a7a39b}
+.price s{font-family:var(--disp);font-size:clamp(22px,2.2vw,28px);color:#77736c;letter-spacing:-.03em;text-decoration-thickness:1.5px}
+.promo{display:inline-flex;white-space:nowrap;align-self:flex-start;align-items:center;gap:8px;font-size:13.5px;font-weight:500;padding:6px 13px;border-radius:999px;background:var(--paper);color:var(--ink);margin:0}
+.promo::before{content:"";width:6px;height:6px;border-radius:50%;background:#c2410c}
+.hpromo{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:var(--paper);text-decoration:none;background:rgba(242,240,236,.1);padding:7px 14px;border-radius:999px;margin-bottom:18px}
+.hpromo::before{content:"";width:6px;height:6px;border-radius:50%;background:#ea7a3c}
+.hpromo:hover{background:rgba(242,240,236,.18)}
+.nopromo .promo,.nopromo .hpromo,.nopromo #mtOld{display:none}
 .plan ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:15.5px}
 .plan li{display:flex;gap:10px;align-items:flex-start}
 .plan li::before{content:"";flex:none;width:16px;height:16px;margin-top:4px;border-radius:50%;background:center/10px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5 5 9l5-6' fill='none' stroke='%23141414' stroke-width='1.8'/%3E%3C/svg%3E"),var(--bg2)}
@@ -319,9 +327,10 @@ header:not(.lt) .btn:hover span{color:#141414}
         <a class="btn ghost" href="https://wa.me/522215886987?text=Hola%20Francisco%2C%20me%20interesa%20el%20sitio%20web%20est%C3%A1ndar%20de%20%243%2C500" target="_blank" rel="noopener">Quiero este</a>
       </article>
       <article class="plan mt">
+        <p class="promo">Promo de cierre de año · hasta el 31 dic</p>
         <p class="k">Creación de sitio web, dominio y mantenimiento</p>
         <div class="terms" id="terms"></div>
-        <div class="price"><b id="mtPrice">$7,500</b><span id="mtLabel">MXN · un año de mantenimiento</span></div>
+        <div class="price"><s id="mtOld">$7,500</s><b id="mtPrice">$6,500</b><span id="mtLabel">MXN · un año de mantenimiento</span></div>
         <p style="margin:0;color:#c9c5bd">Incluye la creación del sitio y el dominio, más:</p>
         <ul>
           <li>Optimización diaria del sitio</li>
@@ -454,9 +463,9 @@ form.f{background:#1b1b1a;border-radius:22px;padding:clamp(20px,3vw,32px);displa
       <label>¿Qué necesitas?
         <select id="fTipo" name="tipo">
           <option>Sitio web estándar ($3,500)</option>
-          <option>Sitio + mantenimiento 4 meses ($5,000)</option>
-          <option>Sitio + mantenimiento 6 meses ($6,000)</option>
-          <option>Sitio + mantenimiento 1 año ($7,500)</option>
+          <option data-p="0">Sitio + mantenimiento 4 meses ($5,000)</option>
+          <option data-p="1">Sitio + mantenimiento 6 meses ($6,000)</option>
+          <option data-p="2">Sitio + mantenimiento 1 año ($7,500)</option>
           <option>Proyecto complejo (cotización)</option>
           <option>Configurador o funciones 3D</option>
           <option>Cotizador o sistema a medida</option>
@@ -553,11 +562,13 @@ const steps=[
 ];
 document.getElementById('steps').innerHTML=steps.map(([t,d])=>`<li><h3>${t}</h3><p>${d}</p></li>`).join('');
 
-const plans=[['4 meses',5000,'cuatro meses de mantenimiento'],['6 meses',6000,'seis meses de mantenimiento'],['1 año',7500,'un año de mantenimiento']];
+const PROMO=Date.now()<Date.parse('2027-01-01T00:00:00-06:00');if(!PROMO)document.documentElement.classList.add('nopromo');
+const plans=[['4 meses',5000,4500,'cuatro meses de mantenimiento'],['6 meses',6000,5500,'seis meses de mantenimiento'],['1 año',7500,6500,'un año de mantenimiento']];
 const terms=document.getElementById('terms'),mtBtn=document.getElementById('mtBtn'),fmt=n=>'$'+n.toLocaleString('en-US');
-const setPlan=i=>{const [n,p,l]=plans[i];document.getElementById('mtPrice').textContent=fmt(p);document.getElementById('mtLabel').textContent='MXN · '+l;
+document.querySelectorAll('option[data-p]').forEach(o=>{const [n,a,b]=plans[o.dataset.p];o.textContent=`Sitio + mantenimiento ${n} (${fmt(PROMO?b:a)}${PROMO?' promo':''})`});
+const setPlan=i=>{const [n,a,b,l]=plans[i],p=PROMO?b:a;document.getElementById('mtPrice').textContent=fmt(p);document.getElementById('mtOld').textContent=fmt(a);document.getElementById('mtLabel').textContent='MXN · '+l;
  terms.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
- mtBtn.href='https://wa.me/522215886987?text='+encodeURIComponent(`Hola Francisco, me interesa el plan de sitio web con dominio y mantenimiento de ${n} (${fmt(p)} MXN).`)};
+ mtBtn.href='https://wa.me/522215886987?text='+encodeURIComponent(`Hola Francisco, me interesa el plan de sitio web con dominio y mantenimiento de ${n} (${fmt(p)} MXN${PROMO?', promo de cierre de año':''}).`)};
 terms.innerHTML=plans.map(([n])=>`<button type="button">${n}</button>`).join('');
 terms.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setPlan([...terms.children].indexOf(b))});setPlan(2);
 

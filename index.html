@@ -94,6 +94,7 @@ header:not(.lt) .btn:hover span{color:#141414}
 .steps5 button i{order:-1;width:28px;height:2px;background:currentColor;transition:width .4s}
 .steps5 button[aria-current=true]{color:var(--paper)}.steps5 button[aria-current=true] i{width:56px}
 .steps5.off,.cue.off{opacity:0;pointer-events:none}
+.steps5[hidden]{display:none!important}
 @media(max-width:900px){
  .layer{left:20px;right:20px;max-width:none;bottom:max(24px,env(safe-area-inset-bottom))}
  .hero h1{font-size:clamp(44px,12.5vw,76px)}
@@ -123,7 +124,7 @@ header:not(.lt) .btn:hover span{color:#141414}
       <p class="d" id="pDesc"></p>
       <div class="links"><a class="btn fill" id="pUrl" href="#" target="_blank" rel="noopener">Visitar sitio</a><a class="btn ghost" id="pIg" href="#" target="_blank" rel="noopener"></a></div>
     </div>
-    <div class="steps5 off" id="steps5"></div>
+    <div class="steps5 off" id="steps5" hidden></div>
     <div class="cue" id="cue"><i></i>Desliza para avanzar</div>
   </div>
 </section>
